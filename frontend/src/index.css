@@ -1,0 +1,222 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-bg: #080c10;
+    --color-panel: #0d1117;
+    --color-border: #1a2332;
+    --color-accent: #f59e0b;
+    --color-danger: #ef4444;
+    --color-safe: #22c55e;
+    --color-text: #94a3b8;
+    --color-text-bright: #e2e8f0;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-text-bright);
+    font-family: 'Rajdhani', system-ui, sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: #0d1117; }
+  ::-webkit-scrollbar-thumb { background: #243040; border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: #2e3d52; }
+}
+
+@layer components {
+  /* ── Panel ── */
+  .panel {
+    @apply bg-steel-900 border border-steel-700 rounded-lg shadow-panel;
+  }
+
+  .panel-header {
+    @apply flex items-center justify-between px-4 py-3 border-b border-steel-700;
+  }
+
+  /* ── Buttons ── */
+  .btn {
+    @apply inline-flex items-center gap-2 px-4 py-2 rounded font-semibold text-sm
+           transition-all duration-150 cursor-pointer select-none;
+  }
+
+  .btn-primary {
+    @apply btn bg-amber-500 text-steel-950 hover:bg-amber-400 active:scale-95
+           shadow-glow-amber;
+  }
+
+  .btn-danger {
+    @apply btn bg-danger-600 text-white hover:bg-danger-500 active:scale-95
+           shadow-glow-red;
+  }
+
+  .btn-safe {
+    @apply btn bg-safe-600 text-white hover:bg-safe-500 active:scale-95
+           shadow-glow-green;
+  }
+
+  .btn-ghost {
+    @apply btn bg-steel-700 text-steel-300 hover:bg-steel-600 hover:text-white
+           border border-steel-600;
+  }
+
+  .btn-outline {
+    @apply btn bg-transparent border border-steel-600 text-steel-300
+           hover:border-amber-500 hover:text-amber-400;
+  }
+
+  /* ── Status badges ── */
+  .badge {
+    @apply inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs font-mono
+           font-semibold uppercase tracking-wider;
+  }
+  .badge-danger { @apply badge bg-danger-600/20 text-danger-400 border border-danger-600/30; }
+  .badge-safe   { @apply badge bg-safe-600/20 text-safe-400 border border-safe-600/30; }
+  .badge-warn   { @apply badge bg-warning-500/20 text-warning-400 border border-warning-500/30; }
+  .badge-info   { @apply badge bg-cyan-500/20 text-cyan-400 border border-cyan-500/30; }
+  .badge-neutral{ @apply badge bg-steel-700/50 text-steel-400 border border-steel-600/30; }
+
+  /* ── Input ── */
+  .input {
+    @apply w-full bg-steel-800 border border-steel-600 rounded px-3 py-2 text-sm
+           text-white placeholder-steel-400 font-mono
+           focus:outline-none focus:border-amber-500 focus:ring-1 focus:ring-amber-500/30
+           transition-colors;
+  }
+
+  .select {
+    @apply input appearance-none cursor-pointer;
+  }
+
+  /* ── Label ── */
+  .label {
+    @apply block text-xs font-semibold uppercase tracking-wider text-steel-400 mb-1;
+  }
+
+  /* ── Stat card ── */
+  .stat-card {
+    @apply panel p-4 flex flex-col gap-1 hover:border-steel-600 transition-colors;
+  }
+
+  /* ── Alert banner ── */
+  .alert-danger {
+    @apply flex items-center gap-3 px-4 py-3 bg-danger-600/10 border border-danger-600/30
+           rounded-lg text-danger-400;
+  }
+
+  /* ── Table ── */
+  .data-table { @apply w-full text-sm; }
+  .data-table th {
+    @apply text-left text-xs font-semibold uppercase tracking-wider text-steel-400
+           px-3 py-2 border-b border-steel-700 bg-steel-800/50;
+  }
+  .data-table td {
+    @apply px-3 py-2.5 border-b border-steel-800/50 font-mono text-sm;
+  }
+  .data-table tr:hover td { @apply bg-steel-800/30; }
+
+  /* ── Glow effects ── */
+  .glow-text-amber { text-shadow: 0 0 12px rgba(251,191,36,0.6); }
+  .glow-text-red   { text-shadow: 0 0 12px rgba(239,68,68,0.6); }
+  .glow-text-green { text-shadow: 0 0 12px rgba(34,197,94,0.5); }
+  .glow-text-cyan  { text-shadow: 0 0 12px rgba(6,182,212,0.5); }
+
+  /* ── Scanline overlay ── */
+  .scanlines::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--tw-gradient-stops);
+    background-image: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(0,0,0,0.04) 2px,
+      rgba(0,0,0,0.04) 4px
+    );
+    pointer-events: none;
+    border-radius: inherit;
+  }
+
+  /* ── HUD corner decoration ── */
+  .hud-corner {
+    position: relative;
+  }
+  .hud-corner::before,
+  .hud-corner::after {
+    content: '';
+    position: absolute;
+    width: 12px;
+    height: 12px;
+  }
+  .hud-corner::before {
+    top: -1px; left: -1px;
+    border-top: 2px solid var(--color-accent);
+    border-left: 2px solid var(--color-accent);
+    border-radius: 2px 0 0 0;
+  }
+  .hud-corner::after {
+    bottom: -1px; right: -1px;
+    border-bottom: 2px solid var(--color-accent);
+    border-right: 2px solid var(--color-accent);
+    border-radius: 0 0 2px 0;
+  }
+
+  /* ── Live dot pulse ── */
+  .live-dot {
+    @apply w-2 h-2 rounded-full bg-danger-500 inline-block;
+    animation: pulse-live 1.2s ease-in-out infinite;
+  }
+
+  @keyframes pulse-live {
+    0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(239,68,68,0.4); }
+    50% { opacity: 0.7; box-shadow: 0 0 0 6px rgba(239,68,68,0); }
+  }
+
+  /* ── Progress bar ── */
+  .progress-bar {
+    @apply w-full h-1.5 bg-steel-700 rounded-full overflow-hidden;
+  }
+  .progress-fill {
+    @apply h-full rounded-full transition-all duration-300;
+  }
+
+  /* ── Toggle switch ── */
+  .toggle {
+    @apply relative inline-flex h-6 w-11 items-center rounded-full
+           transition-colors cursor-pointer;
+  }
+  .toggle-knob {
+    @apply absolute left-0.5 h-5 w-5 rounded-full bg-white shadow
+           transition-transform duration-200;
+  }
+  .toggle-on  { @apply bg-amber-500; }
+  .toggle-on .toggle-knob { transform: translateX(20px); }
+  .toggle-off { @apply bg-steel-600; }
+}
+
+/* ── Animation utilities ── */
+.animate-in {
+  animation: fadeSlideIn 0.3s ease-out forwards;
+}
+
+@keyframes fadeSlideIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.animate-violation {
+  animation: violationFlash 0.5s ease-out 3;
+}
+
+@keyframes violationFlash {
+  0%, 100% { border-color: transparent; }
+  50% { border-color: rgba(239,68,68,0.8); box-shadow: 0 0 30px rgba(239,68,68,0.3); }
+}
